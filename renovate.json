@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "github>plurano/horistes: the family preset holds the shared values (recommended base, sign-off, three days of waiting after a release, no merge by the bot); this file keeps only what is this repository's own.",
+    "helpers:pinGitHubActionDigests: every action stays pinned to a commit, with the version in the comment beside it."
+  ],
+  "extends": [
+    "github>plurano/horistes",
+    "helpers:pinGitHubActionDigests",
+    ":dependencyDashboard",
+    ":semanticCommits"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "description": "Transitive dependencies in each image lock move only through this reviewed pull request."
+  },
+  "packageRules": [
+    {
+      "description": "Image packages stay pinned to an exact version; the lock holds the integrity hashes.",
+      "matchManagers": ["npm"],
+      "rangeStrategy": "pin"
+    },
+    {
+      "description": "Base images stay pinned by digest beside their tag.",
+      "matchManagers": ["dockerfile"],
+      "pinDigests": true
+    }
+  ]
+}

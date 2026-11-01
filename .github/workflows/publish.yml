@@ -1,0 +1,89 @@
+# Publishes each image to Harbor from the in-cluster runner scale set, since
+# Harbor is reachable only from the cluster network.
+name: publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'images/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HARBOR_REGISTRY: harbor.infra.cauda.dev
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: arc-cauda-tekmora-mcp-images
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: codacy-mcp
+            package: '@codacy/codacy-mcp'
+    concurrency:
+      group: publish-${{ matrix.image }}
+      cancel-in-progress: false
+    env:
+      IMAGE_REPO: harbor.infra.cauda.dev/library/${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Resolve the pinned upstream version
+        id: version
+        env:
+          IMAGE: ${{ matrix.image }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["dependencies"][sys.argv[2]])' "images/${IMAGE}/package.json" "$PACKAGE")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] \
+            || { echo "package.json pins '$version' for $PACKAGE, not an exact version" >&2; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to Harbor
+        env:
+          HARBOR_USERNAME: ${{ secrets.HARBOR_ROBOT_USER }}
+          HARBOR_PASSWORD: ${{ secrets.HARBOR_ROBOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$HARBOR_PASSWORD" | docker login "$HARBOR_REGISTRY" -u "$HARBOR_USERNAME" --password-stdin
+
+      - name: Build and push
+        id: build
+        env:
+          IMAGE: ${{ matrix.image }}
+          VERSION: ${{ steps.version.outputs.version }}
+          SHORT_SHA: ${{ steps.version.outputs.short_sha }}
+        run: |
+          set -euo pipefail
+          tag="${IMAGE_REPO}:${VERSION}"
+          sha_tag="${IMAGE_REPO}:sha-${SHORT_SHA}"
+          docker buildx build \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.version=${VERSION}" \
+            -t "$tag" -t "$sha_tag" \
+            --load \
+            "images/${IMAGE}"
+          docker push "$tag"
+          docker push "$sha_tag"
+          ref=$(docker inspect --format='{{index .RepoDigests 0}}' "$tag")
+          echo "Pushed ${ref}"
+          echo "digest=${ref#*@}" >> "$GITHUB_OUTPUT"
+
+      - name: Pin hint
+        env:
+          IMAGE: ${{ matrix.image }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          echo "Pin apps/ai/${IMAGE}/values.yaml in the cluster repository to:"
+          echo "  image.tag: \"${VERSION}\""
+          echo "  image.digest: \"${DIGEST}\""

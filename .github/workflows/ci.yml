@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build (${{ matrix.image }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [codacy-mcp]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Build from the committed lock
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: docker build -t "ci/${IMAGE}:pr" "images/${IMAGE}"
+
+      # Negative control: a lock entry without its integrity hash must fail the build.
+      - name: Planted lock without integrity fails
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: |
+          set -euo pipefail
+          planted="$RUNNER_TEMP/planted"
+          cp -r "images/${IMAGE}" "$planted"
+          python3 - "$planted/package-lock.json" <<'EOF'
+          import json, sys
+          path = sys.argv[1]
+          lock = json.load(open(path))
+          name = next(k for k in lock["packages"] if k)
+          del lock["packages"][name]["integrity"]
+          json.dump(lock, open(path, "w"), indent=2)
+          print("removed integrity of", name)
+          EOF
+          if docker build --progress=plain "$planted" >"$RUNNER_TEMP/planted.log" 2>&1; then
+            echo "planted lock was accepted" >&2
+            exit 1
+          fi
+          # A build that fails for another reason proves nothing; the refusal must come from the lock check.
+          grep -q 'lock check failed' "$RUNNER_TEMP/planted.log" \
+            || { cat "$RUNNER_TEMP/planted.log" >&2; echo "build failed, but not at the lock check" >&2; exit 1; }
+          echo "planted lock refused by the lock check"

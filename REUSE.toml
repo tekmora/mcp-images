@@ -1,0 +1,16 @@
+version = 1
+
+# The repository's own files. A file's own SPDX header, where it has one, takes
+# precedence.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 lusoris <lusoris@pm.me>"
+SPDX-License-Identifier = "EUPL-1.2"
+
+# The npm manifest and lock name upstream packages; the codacy-mcp server
+# itself is Copyright 2023 Codacy, Apache-2.0 per its LICENSE file
+# (https://github.com/codacy/codacy-mcp-server at 8fd3c441de3c).
+[[annotations]]
+path = ["images/codacy-mcp/package.json", "images/codacy-mcp/package-lock.json"]
+SPDX-FileCopyrightText = ["2026 lusoris <lusoris@pm.me>", "2023 Codacy"]
+SPDX-License-Identifier = "EUPL-1.2 AND Apache-2.0"
