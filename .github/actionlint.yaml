@@ -8,3 +8,5 @@
 self-hosted-runner:
   labels:
     - ubuntu-26.04
+    # In-cluster ARC scale set; arc-smoke.yml runs on it.
+    - arc-cauda-tekmora-mcp-images
