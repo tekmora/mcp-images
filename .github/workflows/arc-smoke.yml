@@ -1,0 +1,31 @@
+---
+# Proves the in-cluster runner scale set arc-cauda-tekmora-mcp-images picks
+# up a job. Manual dispatch only; no checkout, no secrets. Publishing stays on
+# the GitHub-hosted runner in publish.yml.
+name: arc-smoke
+
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: in-cluster runner smoke
+    runs-on: arc-cauda-tekmora-mcp-images
+    timeout-minutes: 15
+    steps:
+      - name: Report the runner
+        shell: bash
+        timeout-minutes: 2
+        run: |
+          {
+            echo "runner: $RUNNER_NAME"
+            echo "os: $RUNNER_OS $RUNNER_ARCH"
+            echo "kernel: $(uname -sr)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
