@@ -8,12 +8,12 @@ Each image is built from a committed lockfile with `npm ci`, so every transitive
 
 | Image | Upstream | Upstream licence | Published as |
 | :--- | :--- | :--- | :--- |
-| [`images/codacy-mcp`](images/codacy-mcp) | [`@codacy/codacy-mcp`](https://github.com/codacy/codacy-mcp-server) 0.7.0 | Apache-2.0 | `harbor.infra.cauda.dev/library/codacy-mcp` |
+| [`images/codacy-mcp`](images/codacy-mcp) | [`@codacy/codacy-mcp`](https://github.com/codacy/codacy-mcp-server) 0.7.0 | Apache-2.0 | `ghcr.io/tekmora/codacy-mcp` |
 
 ## How an image is built
 
 - The `ci` workflow builds every image on each pull request with `npm ci` from the committed lock. Nothing is pushed.
-- The `publish` workflow runs on `main` on the in-cluster runner scale set `arc-cauda-tekmora-mcp-images`, because Harbor is reachable only from the cluster network. It pushes `<version>` and `sha-<commit>` tags and prints the digest to pin in the chart.
+- The `publish` workflow runs on `main` on a GitHub-hosted runner and pushes to ghcr.io with the workflow token (`contents: read`, `packages: write`), so no registry credential is stored. It pushes `<version>` and `sha-<commit>` tags and prints the digest to pin in the chart.
 - Each Dockerfile refuses a lock in which any package lacks a sha512 integrity hash or resolves from anywhere but the npm registry. `npm ci --omit=dev --ignore-scripts` then verifies every hash and runs no install scripts.
 
 ## Updates
