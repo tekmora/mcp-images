@@ -23,3 +23,25 @@ Renovate updates the base image digests, the action digests, the pinned npm vers
 ## Licence
 
 The repository's own files are under EUPL-1.2. Each upstream package keeps its own licence, listed in the table above and carried as SPDX annotations in [`REUSE.toml`](REUSE.toml). For `@codacy/codacy-mcp` the upstream `LICENSE` file says Apache-2.0 while its npm metadata says MIT; this repository carries the `LICENSE` file's Apache-2.0.
+
+<!-- praetor:readme-governance:start -->
+[![HISS Adopted][praetor-hiss-badge]][praetor-hiss-agents]
+
+Praetor manages this repository's declared governance policy. This managed
+block records adoption state; it is not a verification certificate.
+
+**Verification**: `make verify-all` runs the repository's configured
+verification cascade.
+
+**HISS Audit**: `praetorctl audit` enforces policy, generated-surface
+integrity, and the debt ratchet.
+
+**Context Sync**: `praetorctl compile-context --verify` verifies every
+generated agent context against `AGENTS.md`.
+
+**Debt Baseline**: `.standards-baseline.json` anchors the debt ratchet at
+0 recorded infractions; audit forbids growth.
+
+[praetor-hiss-badge]: https://img.shields.io/badge/Standards-HISS%20Adopted-blue
+[praetor-hiss-agents]: https://github.com/tekmora/mcp-images/blob/HEAD/AGENTS.md
+<!-- praetor:readme-governance:end -->

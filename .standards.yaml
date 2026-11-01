@@ -1,0 +1,73 @@
+---
+version: 1
+repository:
+  owner: tekmora
+  name: mcp-images
+  visibility: private
+  description: "Container images for third-party MCP servers used by the cauda cluster, built from committed lockfiles"
+  homepage: ""
+  topics:
+    - mcp
+    - container-image
+    - supply-chain
+profiles:
+  - container-image
+facets:
+  - security:high
+  - agent:sandboxed
+# Overrides only raise strictness, except the explicit review mode below, which permits
+# single-maintainer operation under the standing policy for solo repositories of 2026-10-09,
+# applied here on 2026-11-01. Restore independent review when a second maintainer or a review
+# bot can approve.
+overrides:
+  branch_protection:
+    enforce_linear_history: true
+    require_signed_commits: true
+    required_approving_reviewers: 1
+    review_mode: single_maintainer
+    dismiss_stale_reviews: true
+register:
+  sources:
+    expected: 13
+    sha256:
+      sha256:3496620d8d6c4a54ba30a266265e8a2d64a87bb6396a6341da9dd7b604a902ea
+    inputs:
+      - path: .paperclip/harness.json
+        surface: prompts
+        kind: message
+        format: json
+        selector: operating_contract.*
+      - path: .paperclip/harness.json
+        surface: prompts
+        kind: message
+        format: json
+        selector: invariants.*
+exceptions:
+  - rule: HISS-11
+    path: .github/workflows/release.yml
+    reason: adoption found the release workflows short of the declared supply chain (SLSA Build Level 3 declared, Level 0 measured; enforce_cosign without a cosign signing step; require_sbom without an SBOM step); raise them as docs/guides/releasing.md in Praetor describes, then remove this entry
+    expires: "2027-01-30"
+  - rule: declared-linters
+    tool: dockle
+    reason: adoption scaffolds no CI job for dockle declared by profile "container-image"; run it in a workflow, or remove this entry
+    expires: "2027-01-30"
+  - rule: declared-linters
+    tool: gitleaks
+    reason: adoption scaffolds no CI job for gitleaks declared by facet "security:high"; run it in a workflow, or remove this entry
+    expires: "2027-01-30"
+  - rule: declared-linters
+    tool: grype
+    reason: adoption scaffolds no CI job for grype declared by profile "container-image"; run it in a workflow, or remove this entry
+    expires: "2027-01-30"
+  - rule: declared-linters
+    tool: hadolint
+    reason: adoption scaffolds no CI job for hadolint declared by profile "container-image"; run it in a workflow, or remove this entry
+    expires: "2027-01-30"
+  - rule: declared-linters
+    tool: semgrep
+    reason: adoption scaffolds no CI job for semgrep declared by facet "agent:sandboxed"; run it in a workflow, or remove this entry
+    expires: "2027-01-30"
+  - rule: declared-linters
+    tool: trivy
+    reason: adoption scaffolds no CI job for trivy declared by profile "container-image", facet "security:high"; run it in a workflow, or remove this entry
+    expires: "2027-01-30"
