@@ -1,5 +1,5 @@
-# Publishes each image to Harbor from the in-cluster runner scale set, since
-# Harbor is reachable only from the cluster network.
+# Publishes each image to ghcr.io from a GitHub-hosted runner with the
+# workflow token; no stored registry credential is needed.
 name: publish
 
 on:
@@ -13,13 +13,16 @@ permissions:
   contents: read
 
 env:
-  HARBOR_REGISTRY: harbor.infra.cauda.dev
+  REGISTRY: ghcr.io
 
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
-    runs-on: arc-cauda-tekmora-mcp-images
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
     strategy:
       fail-fast: false
       matrix:
@@ -30,7 +33,7 @@ jobs:
       group: publish-${{ matrix.image }}
       cancel-in-progress: false
     env:
-      IMAGE_REPO: harbor.infra.cauda.dev/library/${{ matrix.image }}
+      IMAGE_REPO: ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -47,13 +50,11 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
-      - name: Log in to Harbor
-        env:
-          HARBOR_USERNAME: ${{ secrets.HARBOR_ROBOT_USER }}
-          HARBOR_PASSWORD: ${{ secrets.HARBOR_ROBOT_TOKEN }}
-        run: |
-          set -euo pipefail
-          printf '%s' "$HARBOR_PASSWORD" | docker login "$HARBOR_REGISTRY" -u "$HARBOR_USERNAME" --password-stdin
+      - uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push
         id: build
