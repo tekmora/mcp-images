@@ -46,28 +46,42 @@ exceptions:
   - rule: HISS-11
     path: .github/workflows/release.yml
     reason: adoption found the release workflows short of the declared supply chain (SLSA Build Level 3 declared, Level 0 measured; enforce_cosign without a cosign signing step; require_sbom without an SBOM step); raise them as docs/guides/releasing.md in Praetor describes, then remove this entry
+    category: A
+    entered: "2026-11-01"
     expires: "2027-01-30"
   - rule: declared-linters
     tool: dockle
     reason: adoption scaffolds no CI job for dockle declared by profile "container-image"; run it in a workflow, or remove this entry
+    category: A
+    entered: "2026-11-01"
     expires: "2027-01-30"
   - rule: declared-linters
     tool: gitleaks
     reason: adoption scaffolds no CI job for gitleaks declared by facet "security:high"; run it in a workflow, or remove this entry
+    category: A
+    entered: "2026-11-01"
     expires: "2027-01-30"
   - rule: declared-linters
     tool: grype
     reason: adoption scaffolds no CI job for grype declared by profile "container-image"; run it in a workflow, or remove this entry
+    category: A
+    entered: "2026-11-01"
     expires: "2027-01-30"
   - rule: declared-linters
     tool: hadolint
     reason: adoption scaffolds no CI job for hadolint declared by profile "container-image"; run it in a workflow, or remove this entry
+    category: A
+    entered: "2026-11-01"
     expires: "2027-01-30"
   - rule: declared-linters
     tool: semgrep
     reason: adoption scaffolds no CI job for semgrep declared by facet "agent:sandboxed"; run it in a workflow, or remove this entry
+    category: A
+    entered: "2026-11-01"
     expires: "2027-01-30"
   - rule: declared-linters
     tool: trivy
     reason: adoption scaffolds no CI job for trivy declared by profile "container-image", facet "security:high"; run it in a workflow, or remove this entry
+    category: A
+    entered: "2026-11-01"
     expires: "2027-01-30"
