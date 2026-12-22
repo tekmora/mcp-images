@@ -10,6 +10,7 @@
     ":dependencyDashboard",
     ":semanticCommits"
   ],
+  "minimumReleaseAgePackageManagerSync": true,
   "lockFileMaintenance": {
     "enabled": true,
     "description": "Transitive dependencies in each image lock move only through this reviewed pull request."
