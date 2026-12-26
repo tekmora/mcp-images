@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 752 282"
+     role="img" aria-labelledby="title description"
+     font-family="Inter, ui-sans-serif, sans-serif" font-size="16"
+     text-anchor="middle" fill="#0f172a">
+  <title id="title">From committed lockfile to container image</title>
+  <desc id="description">
+    Failed registry or hash checks stop the build. If the checks pass,
+    npm ci installs dependencies without install scripts, then the image builds.
+  </desc>
+  <defs>
+    <marker id="arrow" markerWidth="5" markerHeight="6"
+            refX="5" refY="3" orient="auto">
+      <path d="M0 0 5 3 0 6Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <g fill="#ffffff" stroke-width="2">
+    <rect x="4" y="52" width="184" height="68" rx="12" stroke="#0891b2"/>
+    <path d="M348 6 478 86 348 166 218 86Z" stroke="#7c3aed"/>
+    <g stroke="#2563eb">
+      <rect x="536" y="52" width="212" height="68" rx="12"/>
+      <rect x="242" y="222" width="212" height="56" rx="12"/>
+      <rect x="536" y="222" width="212" height="56" rx="12"/>
+    </g>
+  </g>
+
+  <g stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M189 86H216"/>
+    <path d="M479 86H534"/>
+    <path d="M348 167V220"/>
+    <path d="M642 121V220"/>
+  </g>
+  <g fill="#ffffff" stroke="#2563eb">
+    <rect x="484" y="73" width="38" height="26" rx="6"/>
+    <rect x="330" y="177" width="36" height="26" rx="6"/>
+  </g>
+
+  <g font-weight="600">
+    <text x="96" y="92">Committed lockfile</text>
+    <text x="348" y="81">Registry and hash<tspan
+          x="348" dy="21">checks pass?</tspan></text>
+    <text x="642" y="81">Run npm ci<tspan
+          x="642" dy="21">without install scripts</tspan></text>
+    <text x="348" y="256">Stop the build</text>
+    <text x="642" y="256">Build the image</text>
+    <g font-size="14">
+      <text x="503" y="91">Yes</text>
+      <text x="348" y="195">No</text>
+    </g>
+  </g>
+</svg>

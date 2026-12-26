@@ -54,6 +54,9 @@
             "context": "build (codacy-mcp)"
           },
           {
+            "context": "Docs site build"
+          },
+          {
             "context": "REUSE lint"
           }
         ],
