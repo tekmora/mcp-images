@@ -35,7 +35,7 @@ The workflow pushes the upstream version and `sha-<commit>` tags to
 
 ## Documentation
 
-Edit pages under [docs](../docs/) and update the navigation in
+Edit pages under `docs/` and update the navigation in
 [mkdocs.yml](../mkdocs.yml). Use relative links to repository files.
 The [link hook](../tools/docs/repo_links.py) points readers to GitHub
 for files outside the published site.

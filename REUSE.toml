@@ -15,8 +15,7 @@ path = ["images/codacy-mcp/package.json", "images/codacy-mcp/package-lock.json"]
 SPDX-FileCopyrightText = ["2026 lusoris <lusoris@pm.me>", "2023 Codacy"]
 SPDX-License-Identifier = "EUPL-1.2 AND Apache-2.0"
 
-# The site's code: the stylesheet and the pinned build requirements. This table
-# comes after the documentation one, so it decides for these paths.
+# The site's code: the stylesheet and the pinned build requirements.
 [[annotations]]
 path = [
     "docs/stylesheets/**",
@@ -27,8 +26,8 @@ path = [
 SPDX-FileCopyrightText = "2026 lusoris <lusoris@pm.me>"
 SPDX-License-Identifier = "EUPL-1.2"
 
-# Fonts of the site, copied unchanged from their projects; the vendor.json next
-# to each names the release and the file hashes.
+# Fonts of the site, cut down to the characters it needs; the vendor.json next
+# to each names the release, the character ranges and the file hashes.
 [[annotations]]
 path = ["docs/assets/fonts/inter/*.woff2", "docs/assets/fonts/inter/LICENSE.txt"]
 precedence = "override"
