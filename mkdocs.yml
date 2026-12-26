@@ -87,3 +87,22 @@ validation:
     not_found: warn
     anchors: warn
     unrecognized_links: warn
+
+exclude_docs: |
+  /requirements.in
+  /requirements.txt
+  /adr/0000-template.md
+
+nav:
+  - Home: index.md
+  - Start: getting-started.md
+  - Guide:
+      - Images: images.md
+      - Add an image: add-an-image.md
+  - Reference:
+      - Verify a build: verify.md
+      - Development: development.md
+  - Decisions: adr/README.md
+  - Status: roadmap.md
+
+copyright: Copyright 2026 lusoris · Code and documentation under EUPL-1.2
