@@ -2,14 +2,12 @@
 
 # mcp-images
 
-<!-- 1 release -->
+mcp-images builds container images of third-party MCP servers from lockfiles
+you can inspect.
 
-![No release yet](https://img.shields.io/badge/release-none_yet-94a3b8?style=for-the-badge&labelColor=111a35) <!-- 2 CI -->
-[![CI](https://img.shields.io/github/actions/workflow/status/tekmora/mcp-images/ci.yml?branch=main&label=CI&style=for-the-badge&labelColor=111a35)](https://github.com/tekmora/mcp-images/actions/workflows/ci.yml) <!-- 4 standards -->
-[![HISS adopted](https://img.shields.io/badge/standards-HISS_adopted-06b6d4?style=for-the-badge&labelColor=111a35)](AGENTS.md) <!-- 5 licence -->
-[![Licence EUPL-1.2](https://img.shields.io/badge/licence-EUPL--1.2-3b82f6?style=for-the-badge&labelColor=111a35)](LICENSE)
-
-**Run an MCP server from a lockfile you can inspect.**
+[![Release: none yet](https://img.shields.io/badge/release-none_yet-94a3b8?style=for-the-badge&labelColor=111a35)](https://tekmora.github.io/mcp-images/roadmap/)
+[![CI](https://img.shields.io/github/actions/workflow/status/tekmora/mcp-images/ci.yml?branch=main&label=CI&style=for-the-badge&labelColor=111a35)](https://github.com/tekmora/mcp-images/actions/workflows/ci.yml)
+[![Licence: EUPL-1.2](https://img.shields.io/badge/licence-EUPL--1.2-3b82f6?style=for-the-badge&labelColor=111a35)](LICENSE)
 
 [Documentation](https://tekmora.github.io/mcp-images/) ·
 [Images](https://tekmora.github.io/mcp-images/images/) ·
@@ -17,7 +15,6 @@
 
 </div>
 
-mcp-images builds container images of third-party MCP servers.
 It’s for people who run MCP servers and want to check the build.
 
 > **Status** — One image is available, `ghcr.io/tekmora/codacy-mcp:0.7.7`.
@@ -54,7 +51,7 @@ token in `CODACY_ACCOUNT_TOKEN`.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'ui-sans-serif, Segoe UI, Helvetica, Arial, sans-serif', 'fontSize': '15px', 'primaryColor': '#111a35', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#3b82f6', 'lineColor': '#3b82f6', 'edgeLabelBackground': '#111a35', 'tertiaryColor': '#0b1020'}}}%%
-flowchart LR
+flowchart TD
     lock["Committed lockfile"]:::input
     check{"Registry and hash<br/>checks pass?"}:::decide
     lock --> check
@@ -98,6 +95,8 @@ own licences. For `@codacy/codacy-mcp`, [REUSE.toml](REUSE.toml) follows
 the upstream `LICENSE` (Apache-2.0) despite the MIT label in npm metadata.
 
 ## Governance
+
+[![Standards: HISS adopted](https://img.shields.io/badge/standards-HISS_adopted-06b6d4?style=for-the-badge&labelColor=111a35)](AGENTS.md)
 
 <!-- praetor:readme-governance:start -->
 Praetor manages this repository's declared governance policy. This managed

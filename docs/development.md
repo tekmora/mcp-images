@@ -40,10 +40,13 @@ Edit pages under `docs/` and update the navigation in
 The [link hook](../tools/docs/repo_links.py) points readers to GitHub
 for files outside the published site.
 
-With the [pinned dependencies](requirements.txt) installed, build from
-the repository root.
+Install the [pinned dependencies](requirements.txt) into a virtual
+environment and build from the repository root.
 
 ```bash
+python3 -m venv .cache/site-venv
+. .cache/site-venv/bin/activate
+pip install --require-hashes -r docs/requirements.txt
 mkdocs build --strict
 ```
 

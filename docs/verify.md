@@ -1,7 +1,8 @@
 # Verify a build
 
 From the repository root, run the same build check as
-[CI](../.github/workflows/ci.yml). You need Bash, Docker and Python 3.
+[CI](../.github/workflows/ci.yml). You need Bash 4 or newer, GNU find, Docker and
+Python 3.
 
 ```bash
 scripts/build-images.sh codacy-mcp
