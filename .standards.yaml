@@ -3,7 +3,7 @@ version: 1
 repository:
   owner: tekmora
   name: mcp-images
-  visibility: private
+  visibility: public
   description: "Container images for third-party MCP servers used by the cauda cluster, built from committed lockfiles"
   homepage: ""
   topics:

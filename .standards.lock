@@ -1,18 +1,18 @@
 ---
 version: 1
-pinned_version: v0.0.0+catalog.4f92951255ff
-digest: sha256:38503c0a212c9a777745b98ca9a75691829a5285efce3f8e87d7283848c4362f
+pinned_version: v0.0.0+catalog.8d69aa79bff0
+digest: sha256:4d5fff87c46d7c9eb3c34303f9988b87f6ae69074261304325a636adb3d44775
 profiles:
   - id: container-image
-    version: v0.0.0+catalog.4f92951255ff
+    version: v0.0.0+catalog.8d69aa79bff0
     digest:
-      sha256:21e1e372912f3767c0a39426840c495b4c45dfaf1c3dbc2b878bf6a61c309070
+      sha256:386538a5901fbff4db1290fd50cb7d0255744458d9ff64a9dc2346694209b5fd
 facets:
   - id: security:high
-    version: v0.0.0+catalog.4f92951255ff
+    version: v0.0.0+catalog.8d69aa79bff0
     digest:
       sha256:9bd59f0725d472b1516ba74556feada0e3868f4642bc08dd2d67a2cc26e87778
   - id: agent:sandboxed
-    version: v0.0.0+catalog.4f92951255ff
+    version: v0.0.0+catalog.8d69aa79bff0
     digest:
       sha256:bc87486dea71e54d20549d6054dcf290d3d700e37b304cbdb6d6c1a2def895f2
