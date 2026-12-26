@@ -2,6 +2,6 @@
   "name": "codacy-mcp-image",
   "private": true,
   "dependencies": {
-    "@codacy/codacy-mcp": "0.7.5"
+    "@codacy/codacy-mcp": "0.7.7"
   }
 }
