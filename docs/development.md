@@ -39,7 +39,8 @@ Edit pages under `docs/` and update the navigation in
 [mkdocs.yml](../mkdocs.yml). Use relative links to repository files.
 The [link hook](../tools/docs/repo_links.py) points links to files
 outside the published site at GitHub. It leaves pictures alone: a
-picture must be part of the site, or the strict build fails.
+picture must be part of the site, or the strict build fails. The build
+also stops when a page or a style sheet loads any file from another host.
 
 Install the [pinned dependencies](requirements.txt) into a virtual
 environment and build from the repository root.
