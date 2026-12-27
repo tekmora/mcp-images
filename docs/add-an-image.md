@@ -34,6 +34,9 @@ published image name.
   image name and the package name.
 - Check the upstream licence file. Record the SPDX attribution in
   [REUSE.toml](../REUSE.toml) and list the image in [Images](images.md).
+- Update the pages that say there is one image: the
+  [README](../README.md), the [front page](index.md) and
+  [Status](roadmap.md).
 - Run `scripts/build-images.sh` and check that each image builds and
   [rejects the altered lockfile](verify.md#how-to-read-the-result).
 - Document how to start the server and what output to expect. Follow the
