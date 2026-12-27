@@ -37,8 +37,9 @@ The workflow pushes the upstream version and `sha-<commit>` tags to
 
 Edit pages under `docs/` and update the navigation in
 [mkdocs.yml](../mkdocs.yml). Use relative links to repository files.
-The [link hook](../tools/docs/repo_links.py) points readers to GitHub
-for files outside the published site.
+The [link hook](../tools/docs/repo_links.py) points links to files
+outside the published site at GitHub. It leaves pictures alone: a
+picture must be part of the site, or the strict build fails.
 
 Install the [pinned dependencies](requirements.txt) into a virtual
 environment and build from the repository root.

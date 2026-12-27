@@ -25,8 +25,18 @@ published image name.
 - Add the directory name to the [CI matrix](../.github/workflows/ci.yml).
   Pair it with the npm package name in the publish matrix. The package
   name must match the key in `dependencies`.
+- Add the check `build (<name>)` to the required checks in the
+  [ruleset](../.github/rulesets/main.json). A maintainer adds the same
+  check to the live ruleset; the file alone does not change it.
+- Add a `customManagers` entry for `ghcr.io/tekmora/<name>` to
+  [renovate.json](../renovate.json), so the image tag on these pages
+  follows the npm version. Copy the `codacy-mcp` entry and change the
+  image name and the package name.
 - Check the upstream licence file. Record the SPDX attribution in
   [REUSE.toml](../REUSE.toml) and list the image in [Images](images.md).
+- Update the pages that say there is one image: the
+  [README](../README.md), the [front page](index.md) and
+  [Status](roadmap.md).
 - Run `scripts/build-images.sh` and check that each image builds and
   [rejects the altered lockfile](verify.md#how-to-read-the-result).
 - Document how to start the server and what output to expect. Follow the
