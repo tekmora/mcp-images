@@ -15,7 +15,7 @@ you can inspect.
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/readme-phone.png">
-  <img src="docs/assets/readme.png" width="100%" alt="A case of sealed containers beside a checklist">
+  <img src="docs/assets/readme.png" width="100%" alt="mcp-images — built from locked recipes. A case of sealed containers beside a checklist.">
 </picture>
 
 </div>
