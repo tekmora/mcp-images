@@ -13,6 +13,11 @@ you can inspect.
 [Images](https://tekmora.github.io/mcp-images/images/) ·
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/readme-phone.png">
+  <img src="docs/assets/readme.png" width="100%" alt="mcp-images — built from locked recipes. A case of sealed containers beside a checklist.">
+</picture>
+
 </div>
 
 It’s for people who run MCP servers and want to check the build.
